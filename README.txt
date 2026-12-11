@@ -1,6 +1,6 @@
 WAAD DESIGN STUDIO — HOLDING PAGE
 =================================
-Build date: 3 November 2026   (assets ?v=7)
+Build date: 11 December 2026   (css ?v=8, js ?v=7)
 
 WHAT THIS IS
 ------------
@@ -8,34 +8,24 @@ A static "coming soon" page for waaddesignstudio.com. No build step, no
 dependencies, no server-side code. Upload the whole folder as-is.
 
 
-HOW TO DEPLOY (Netlify — current host)
---------------------------------------
-1. Zip the CONTENTS of this folder (index.html must sit at the top level
-   of the zip, not inside a sub-folder).
-2. Go to https://app.netlify.com  ->  project "cosmic-moxie-e26838"
-   ->  the **Deploys** tab.
-3. Drag the zip onto the drop area on that page.
+HOW TO DEPLOY (GitHub Pages — current host)
+-------------------------------------------
+The live site is served by GitHub Pages from this repository's `main`
+branch, `docs/` folder (custom domain in docs/CNAME). Pushing to `main`
+publishes; there is no build step. The email-signature images in
+docs/email-signature/ are served from the same site, so never delete
+that folder.
 
-   Important: dropping a zip on the Netlify *dashboard* (the team home
-   page) creates a brand-new project instead of updating this one. It
-   must be the project's Deploys tab.
-
-4. Wait for "Published", then hard-refresh waaddesignstudio.com.
-
-
-DNS (unchanged, lives at GoDaddy)
----------------------------------
-  A      @     75.2.60.5
-  CNAME  www   cosmic-moxie-e26838.netlify.app
-
-waaddesignstudio.com has no MX records, so this setup does not touch
-the @doubleyouinteriors.com mailboxes hosted with Microsoft — those are
-on a different domain entirely.
+(The site was first hosted on Netlify, project "cosmic-moxie-e26838",
+by dropping a zip on its Deploys tab. That is no longer the live host.)
 
 
 FILE LAYOUT
 -----------
-  index.html          every slide, both layouts, and the contact popup
+  index.html          every slide, both layouts, the studio section,
+                      the contact popup, and the SEO tags + JSON-LD
+  robots.txt          allows all crawlers; points to the sitemap
+  sitemap.xml         one URL (the home page); bump lastmod on edits
   css/style.css       all styling
   js/app.js           carousel engine, lazy-loading, popup
   assets/svg/         logo, monogram, wordmarks, icons (vector)
@@ -81,8 +71,14 @@ CAROUSEL BEHAVIOUR
 
 CONTACT DETAILS (in index.html, in the popup)
 ---------------------------------------------
-  email      info@doubleyouinteriors.com
-  instagram  https://www.instagram.com/doubleyouinteriors
+  email      info@waaddesignstudio.com
+  instagram  https://www.instagram.com/waaddesignstudio/
+  phone      +971 55 300 0242 (also WhatsApp)
+  address    402, Emirates Sports, Dubai Sports City, Dubai
+  hours      Monday to Friday, 9:00-18:00
+
+These must stay identical to the Google Business Profile. If any of them
+change, update the studio section, the popup AND the JSON-LD in <head>.
 
 
 EDITING NOTES
@@ -103,11 +99,29 @@ EDITING NOTES
       olive     bg #464826  ink #95957B
       teal      bg #05242D  ink #26666B
 * After changing css/style.css or js/app.js, bump the ?v= number in
-  index.html (currently 7) or returning visitors will keep the old file.
+  index.html (css is at 8, js at 7) or returning visitors will keep the
+  old file.
+
+
+SEO NOTES
+---------
+* The JSON-LD in <head> names the studio three ways: name "WAAD Design
+  Studio", legalName "Waad Kansou Design Services LLC" (trade licence),
+  alternateName "Double You Interiors" (the former name). Keep all three.
+* The studio section below the carousel is the page's only real text.
+  Keep it visible; do not hide it or turn it into images.
+* Share image: assets/img/og-living-room.jpg (1200 x 630).
+  Square logo for Google: assets/img/logo-512.png.
 
 
 CHANGE LOG
 ----------
+v8  (11 Dec 2026) SEO upgrade. Page now scrolls: the carousel is the
+    first screen and a text "studio" section follows (about, services,
+    featured in, address/hours, contact). Title, description, canonical,
+    robots, Open Graph (absolute image URL) and JSON-LD added. Popup email
+    and Instagram moved to info@waaddesignstudio.com / @waaddesignstudio.
+    robots.txt and sitemap.xml added. Deploy notes switched to GitHub Pages.
 v7  Mobile: the stone ground is gone. The coloured panel now runs edge
     to edge, full-bleed, per the design team's November frames. The
     page background colour follows the panel.

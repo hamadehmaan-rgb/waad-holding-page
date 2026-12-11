@@ -32,8 +32,8 @@ body{
   margin:0;
   background:var(--burgundy);
   color:var(--cream);
-  overflow:hidden;
-  font-family:Georgia,"Times New Roman",serif;  /* only ever used by fallback text */
+  overflow-x:hidden;          /* the carousel fills the first screen; the studio section follows below */
+  font-family:Georgia,"Times New Roman",serif;
 }
 
 .sr-only{
@@ -44,8 +44,9 @@ body{
 /* ---------- stage + slides ---------- */
 
 .stage{
-  position:fixed;
-  inset:0;
+  position:relative;
+  height:100vh;
+  height:100svh;              /* the small viewport, as the fixed stage had on phones */
   overflow:hidden;
 }
 
@@ -226,6 +227,90 @@ body{
   stroke:currentColor;
   stroke-width:2;
   stroke-linecap:square;
+}
+
+/* ---------- studio section (below the carousel) ----------
+   Real text for visitors and search engines. Sized in px/clamp, not rem,
+   because the root size is tuned to the 1440 design and drops to 11px on phones. */
+
+.info{
+  position:relative;
+  background:var(--burgundy);
+  color:var(--burgundy-ink);
+  padding:clamp(64px, 9vw, 128px) clamp(24px, 6vw, 96px) clamp(48px, 6vw, 80px);
+  font-size:clamp(15px, 0.55vw + 11px, 18px);
+  line-height:1.6;
+}
+
+.info__inner{max-width:1120px;margin:0 auto}
+
+.info__kicker,
+.info__label{
+  margin:0 0 1.1em;
+  font-size:0.72em;
+  font-weight:normal;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#C09490;              /* the logo tone, lifted to 5:1 contrast for small text */
+}
+
+.info__title{
+  margin:0;
+  max-width:18em;
+  font-size:clamp(28px, 2.6vw + 10px, 46px);
+  font-weight:normal;
+  line-height:1.18;
+  letter-spacing:-0.005em;
+}
+
+.info__lede{
+  margin:1.4em 0 0;
+  max-width:36em;
+  opacity:.9;
+}
+
+.info__grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:clamp(28px, 3vw, 48px);
+  margin-top:clamp(48px, 6vw, 88px);
+  padding-top:clamp(28px, 3vw, 40px);
+  border-top:1px solid rgba(236,211,203,.28);
+}
+
+.info__list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  font-style:normal;
+  opacity:.9;
+}
+
+.info__list li + li{margin-top:.35em}
+
+.info a{
+  color:inherit;
+  text-decoration:none;
+  border-bottom:1px solid rgba(236,211,203,.35);
+  transition:border-color 300ms ease;
+}
+
+.info a:hover,
+.info a:focus-visible{border-bottom-color:currentColor}
+
+.info__foot{
+  margin:clamp(48px, 6vw, 80px) 0 0;
+  font-size:0.72em;
+  letter-spacing:0.08em;
+  color:#C09490;
+}
+
+@media (max-width:900px){
+  .info__grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+
+@media (max-width:480px){
+  .info__grid{grid-template-columns:1fr}
 }
 
 /* ---------- popup ---------- */
