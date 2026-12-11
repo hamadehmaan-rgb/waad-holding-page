@@ -20,6 +20,16 @@ that folder.
 by dropping a zip on its Deploys tab. That is no longer the live host.)
 
 
+DNS (lives at GoDaddy)
+----------------------
+waaddesignstudio.com points to GitHub Pages (confirmed 11 Dec 2026: the
+site answers with "server: GitHub.com"). The old Netlify records
+(A @ 75.2.60.5, CNAME www -> cosmic-moxie-e26838.netlify.app) are no
+longer in use. The domain also carries the Microsoft 365 mail records
+(MX, SPF, autodiscover, DKIM) since the Dec 2026 email move; leave those
+alone when changing web records.
+
+
 FILE LAYOUT
 -----------
   index.html          every slide, both layouts, the studio section,
