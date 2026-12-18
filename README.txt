@@ -84,7 +84,8 @@ CONTACT DETAILS (in index.html, in the popup)
   email      info@waaddesignstudio.com
   instagram  https://www.instagram.com/waaddesignstudio/
   phone      +971 55 300 0242 (also WhatsApp)
-  address    402, Emirates Sports, Dubai Sports City, Dubai
+  address    Office 402, Emirates Sports Hotel, Dubai Sports City, Dubai
+             (south building of the complex; Google pin 25.0372666, 55.2261229)
   hours      Monday to Friday, 9:00-18:00
 
 These must stay identical to the Google Business Profile. If any of them
@@ -131,6 +132,8 @@ SEO NOTES
 
 CHANGE LOG
 ----------
+v8.2 (19 Dec 2026) Address now "Office 402, Emirates Sports Hotel" to match
+    the Google Business Profile; JSON-LD gains geo coordinates and hasMap.
 v8.1 (18 Dec 2026) WebSite alternateName reduced to "Waad Design Studio"
     so Google stops showing "Double You Interiors" as the site name.
 v8  (11 Dec 2026) SEO upgrade. Page now scrolls: the carousel is the
