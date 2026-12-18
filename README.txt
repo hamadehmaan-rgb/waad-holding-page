@@ -117,7 +117,12 @@ SEO NOTES
 ---------
 * The JSON-LD in <head> names the studio three ways: name "WAAD Design
   Studio", legalName "Waad Kansou Design Services LLC" (trade licence),
-  alternateName "Double You Interiors" (the former name). Keep all three.
+  alternateName "Double You Interiors" (the former name). Keep all three
+  on the ProfessionalService (organisation) block only.
+* The WebSite block's alternateName must NOT include the old name: Google
+  uses WebSite name/alternateName for the site name shown in results, and
+  with "Double You Interiors" listed there it showed the old name (seen
+  18 Dec 2026). WebSite alternateName is just "Waad Design Studio".
 * The studio section below the carousel is the page's only real text.
   Keep it visible; do not hide it or turn it into images.
 * Share image: assets/img/og-living-room.jpg (1200 x 630).
@@ -126,6 +131,8 @@ SEO NOTES
 
 CHANGE LOG
 ----------
+v8.1 (18 Dec 2026) WebSite alternateName reduced to "Waad Design Studio"
+    so Google stops showing "Double You Interiors" as the site name.
 v8  (11 Dec 2026) SEO upgrade. Page now scrolls: the carousel is the
     first screen and a text "studio" section follows (about, services,
     featured in, address/hours, contact). Title, description, canonical,
